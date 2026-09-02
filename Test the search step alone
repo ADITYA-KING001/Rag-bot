@@ -1,0 +1,7 @@
+sample_question = "put a question here whose answer you know is in your PDF"
+
+results = search(sample_question, store, top_k=3)
+for i, (chunk_text_, score) in enumerate(results, 1):
+    print(f"--- Result {i} (score: {score:.4f}) ---")
+    print(chunk_text_)
+    print()
