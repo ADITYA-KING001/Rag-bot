@@ -1,0 +1,5 @@
+chunks_large = chunk_text(full_text, chunk_size=3000, overlap=150)
+print(f"Number of chunks (size=3000): {len(chunks_large)}  (was {len(chunks)} at size=800)")
+
+large_embeddings = embed_model.encode(chunks_large, convert_to_numpy=True, show_progress_bar=True)
+store_large = list(zip(chunks_large, large_embeddings))
