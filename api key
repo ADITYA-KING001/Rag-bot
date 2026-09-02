@@ -1,0 +1,6 @@
+from groq import Groq
+
+client = Groq(api_key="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")
+MODEL_NAME = "llama-3.3-70b-versatile"
+
+print("✅ Ready")
