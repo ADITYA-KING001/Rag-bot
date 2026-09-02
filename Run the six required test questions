@@ -1,0 +1,19 @@
+in_document_questions = [
+    "question 1 with an answer that's in the PDF",
+    "question 2 with an answer that's in the PDF (include a number/date/amount)",
+    "question 3 with an answer that's in the PDF",
+]
+
+not_in_document_questions = [
+    "related question NOT answered in the PDF, #1",
+    "related question NOT answered in the PDF, #2",
+    "related question NOT answered in the PDF, #3",
+]
+
+print("### IN-DOCUMENT QUESTIONS ###\n")
+for q in in_document_questions:
+    run_and_print(q, store)
+
+print("\n### NOT-IN-DOCUMENT QUESTIONS ###\n")
+for q in not_in_document_questions:
+    run_and_print(q, store)
