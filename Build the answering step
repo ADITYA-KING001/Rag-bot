@@ -1,0 +1,32 @@
+def answer_question(question, store, top_k=3):
+    results = search(question, store, top_k=top_k)
+    context = "\n\n---\n\n".join([c for c, s in results])
+
+    prompt = f'''You are answering a question using ONLY the text below, taken from a document.
+If the answer is not contained in the text, say exactly: "I don't know based on the document provided."
+Do not use any outside knowledge, even if you know the answer from elsewhere.
+
+DOCUMENT EXCERPTS:
+{context}
+
+QUESTION: {question}
+
+ANSWER:'''
+
+    response = client.chat.completions.create(
+        model=MODEL_NAME,
+        max_tokens=300,
+        messages=[{"role": "user", "content": prompt}]
+    )
+    answer_text = response.choices[0].message.content
+
+    best_chunk, best_score = results[0]
+    return answer_text, best_chunk, best_score
+
+def run_and_print(question, store):
+    answer, best_chunk, best_score = answer_question(question, store)
+    print(f"Q: {question}")
+    print(f"A: {answer}")
+    print(f"\n[Top matching chunk, score={best_score:.4f}]")
+    print(best_chunk[:300] + ("..." if len(best_chunk) > 300 else ""))
+    print("=" * 80)
